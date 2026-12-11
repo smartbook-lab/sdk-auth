@@ -1,6 +1,6 @@
 {
   "name": "@smartbook/auth",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Smartbook authorization-code and PKCE SDK",
   "type": "module",
   "license": "MIT",
@@ -10,10 +10,7 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE",
-    "SECURITY.md",
-    "CHANGELOG.md",
-    "docs"
+    "LICENSE"
   ],
   "exports": {
     ".": {

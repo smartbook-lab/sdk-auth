@@ -2,7 +2,7 @@
 
 Integrate **Sign in with Smartbook** using an authorization code, S256 PKCE, user consent, and approval in Smartbook through SmartARC. This package provides a public authorization-request helper and a separate server client for exchanging codes and reading the approved profile.
 
-[Developer Console](https://developers-console.smartbook.social) · [Integration guide](docs/PRODUCTION.md) · [API contract](docs/openapi.json) · [Security](SECURITY.md) · [Source](https://github.com/smartbook-lab/sdk-auth/tree/develop)
+[Developer Console](https://developers-console.smartbook.social) · [Integration guide](https://github.com/smartbook-lab/sdk-auth/blob/develop/docs/PRODUCTION.md) · [API contract](https://github.com/smartbook-lab/sdk-auth/blob/develop/docs/openapi.json) · [Security](https://github.com/smartbook-lab/sdk-auth/blob/develop/SECURITY.md) · [Source](https://github.com/smartbook-lab/sdk-auth/tree/develop)
 
 ## Requirements and installation
 
@@ -203,7 +203,7 @@ Calls `GET /v1/userinfo` with the bearer token and returns the approved profile 
 
 Throws `STATE_MISMATCH` unless both strings match, are between 32 and 256 characters, and satisfy the SDK's comparison checks. This helper does not provide storage, expiration, browser-session binding, or replay prevention; your flow store provides those controls.
 
-## Upgrading to 0.2
+## Required profile contract
 
 Name and email are required in the userinfo response and TypeScript types. Deploy the matching backend and Smartbook approval-screen changes before upgrading a production integration. Grants that did not approve both fields must restart sign-in; they are not silently expanded. Verified status remains optional.
 
@@ -250,7 +250,7 @@ Errors expose `code`, `status`, `retryable`, and optional `requestId` and `retry
 
 The transport requires HTTPS, rejects credential-bearing URL redirects, omits browser credentials, and bounds API responses to 256 KiB. These controls complement your backend's session management and access controls. Browser detection is a guardrail, not a substitute for keeping secrets out of client builds. Use only trusted custom Fetch implementations.
 
-This SDK implements the documented JSON authorization-code contract with PKCE. It does not provide OIDC discovery, ID tokens, JWKS, refresh tokens, or a generic provider plug-in. It does not implement your application's logout or authorization policy. Read [SECURITY.md](SECURITY.md) for reporting and release boundaries; the SDK has not undergone an independent security audit.
+This SDK implements the documented JSON authorization-code contract with PKCE. It does not provide OIDC discovery, ID tokens, JWKS, refresh tokens, or a generic provider plug-in. It does not implement your application's logout or authorization policy. Read [SECURITY.md](https://github.com/smartbook-lab/sdk-auth/blob/develop/SECURITY.md) for reporting and release boundaries; the SDK has not undergone an independent security audit.
 
 ## Samples and further documentation
 
@@ -267,8 +267,8 @@ All examples use a backend to hold app secrets. Follow each sample's `docs/SETUP
 | iOS native | [ios-native-sample](https://github.com/smartbook-lab/ios-native-sample/tree/develop) |
 | Android native | [android-native-sample](https://github.com/smartbook-lab/android-native-sample/tree/develop) |
 
-See the [production integration guide](docs/PRODUCTION.md) and [API contract](docs/openapi.json). SmarteePay uses a separate application and the [`@smartbook/smarteepay`](https://github.com/smartbook-lab/sdk-smarteepay/tree/develop) package.
+See the [production integration guide](https://github.com/smartbook-lab/sdk-auth/blob/develop/docs/PRODUCTION.md) and [API contract](https://github.com/smartbook-lab/sdk-auth/blob/develop/docs/openapi.json). SmarteePay uses a separate application and the [`@smartbook/smarteepay`](https://github.com/smartbook-lab/sdk-smarteepay/tree/develop) package.
 
 ## Distribution and license
 
-The npm package contains bundled, minified JavaScript and TypeScript declarations. Minification reduces size; credentials must remain on your backend. Source and package are licensed under [MIT](LICENSE).
+The npm package contains readable, non-minified JavaScript and TypeScript declarations. The implementation is open source under the MIT license. Credentials must remain on your backend. Source and package are licensed under [MIT](LICENSE).
