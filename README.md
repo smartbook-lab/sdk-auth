@@ -38,7 +38,7 @@ sequenceDiagram
   User->>App: Choose Sign in with Smartbook
   App->>Backend: Start a session-bound login
   Backend->>Smartbook: Redirect with state and S256 challenge
-  Smartbook->>User: Request consent and SmartARC approval
+  Smartbook->>User: Disclose required profile fields and request approval
   User->>Smartbook: Review and approve
   Smartbook->>Backend: Redirect with one-use code and state
   Backend->>Backend: Consume login flow and verify state
@@ -152,14 +152,16 @@ Use `HttpOnly`, `Secure` session cookies with an appropriate SameSite policy. A 
 
 ## Profile and consent
 
+`userinfo` always returns name, email, and avatar after approved sign-in. Verified status remains optional. Users may decline the sign-in request rather than share the required fields.
+
 `userinfo` returns these fields:
 
 | Field | Meaning |
 | --- | --- |
 | `sub` | Stable Smartbook subject. Use this as the external identity key, scoped to the provider. |
 | `avatar`, `avatar_version` | Always shared avatar reference and version. Show a fallback if the image is unavailable. |
-| `name` | Optional display name. Present only when requested and shared. |
-| `email` | Optional email. Present only when requested and shared. |
+| `name` | Required display name. Shared when the user approves sign-in. |
+| `email` | Required email. Shared when the user approves sign-in. |
 | `verified` | Optional Smartbook verified status. Present only when requested and shared. |
 | `mode` | Integration mode of the response. |
 
@@ -195,11 +197,15 @@ Code exchange is one-use and **never automatically retried**, including after ti
 
 ### `userinfo(accessToken, { signal }?)`
 
-Calls `GET /v1/userinfo` with the bearer token and returns the consented profile described above. Safe reads may be retried according to the transport settings. Tokens are bound to their application, integration mode, and credential version.
+Calls `GET /v1/userinfo` with the bearer token and returns the approved profile described above. Safe reads may be retried according to the transport settings. Tokens are bound to their application, integration mode, and credential version.
 
 ### `verifyState(actual, expected)`
 
 Throws `STATE_MISMATCH` unless both strings match, are between 32 and 256 characters, and satisfy the SDK's comparison checks. This helper does not provide storage, expiration, browser-session binding, or replay prevention; your flow store provides those controls.
+
+## Upgrading to 0.2
+
+Name and email are required in the userinfo response and TypeScript types. Deploy the matching backend and Smartbook approval-screen changes before upgrading a production integration. Grants that did not approve both fields must restart sign-in; they are not silently expanded. Verified status remains optional.
 
 ## Sandbox and live deployment
 

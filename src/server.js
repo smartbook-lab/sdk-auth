@@ -87,11 +87,11 @@ export class SmartbookAuth {
       data.mode !== this.mode ||
       typeof data.sub !== 'string' ||
       !/^[a-f0-9]{24}$/i.test(data.sub) ||
-      (data.name !== undefined && typeof data.name !== 'string') ||
+      typeof data.name !== 'string' ||
       typeof data.avatar !== 'string' ||
       !data.avatar.startsWith('https://') ||
       !Number.isSafeInteger(data.avatar_version) ||
-      (data.email !== undefined && typeof data.email !== 'string') ||
+      typeof data.email !== 'string' ||
       (data.verified !== undefined && typeof data.verified !== 'boolean')
     )
       throw new SmartbookError('Invalid identity response', {

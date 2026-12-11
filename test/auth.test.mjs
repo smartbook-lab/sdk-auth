@@ -127,3 +127,18 @@ test('public and server entry points preserve a shared error class', () => {
   assert.equal(PublicError, ServerError);
   assert.ok(new ServerError('example') instanceof PublicError);
 });
+
+test('userinfo requires name and email while verified status remains optional', async () => {
+  const valid = {
+    sub: 'a'.repeat(24), name: 'Example User', email: 'user@example.test',
+    avatar: 'https://images.example.test/avatar.png', avatar_version: 1, mode: 'sandbox',
+  };
+  const read = data => new SmartbookAuth({ ...options, fetch: async () => json(data) }).userinfo('T'.repeat(43));
+  assert.deepEqual(await read(valid), valid);
+  assert.equal((await read({ ...valid, verified: true })).verified, true);
+  for (const field of ['name', 'email']) {
+    for (const value of [undefined, null, 123]) {
+      await assert.rejects(read({ ...valid, [field]: value }), error => error.code === 'INVALID_RESPONSE');
+    }
+  }
+});

@@ -26,8 +26,8 @@ export class SmartbookAuth {
     sub: string;
     avatar: string;
     avatar_version: number;
-    name?: string;
-    email?: string;
+    name: string;
+    email: string;
     verified?: boolean;
     mode: IntegrationMode;
   }>;
